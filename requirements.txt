@@ -1,0 +1,18 @@
+# Core GPU libraries (requires NVIDIA GPU + CUDA toolkit)
+cuml-cu12>=24.10
+cudf-cu12>=24.10
+cupy-cuda12x>=13.0
+
+# CPU fallback / data handling
+numpy>=1.24
+pandas>=2.0
+scipy>=1.10
+
+# Visualization
+matplotlib>=3.7
+
+# Configuration
+pyyaml>=6.0
+
+# Optional: scikit-learn for comparison benchmarks
+scikit-learn>=1.3

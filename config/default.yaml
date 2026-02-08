@@ -1,0 +1,57 @@
+# Default configuration for GPU-accelerated dimensionality reduction
+# Override any parameter via CLI: --param.subparam=value
+
+# Data preparation
+data:
+  # Built-in datasets: "digits", "iris", "blobs", "swiss_roll"
+  # Or path to CSV file
+  source: "digits"
+  # Number of samples for synthetic datasets
+  n_samples: 1500
+  # Whether to apply StandardScaler before reduction
+  scale: true
+  # Random seed for reproducibility
+  random_state: 42
+
+# Algorithm: "pca", "umap", "tsne", or "all" (runs all three)
+algorithm: "all"
+
+# PCA configuration
+pca:
+  n_components: 2
+  svd_solver: "auto"       # "auto", "full", "jacobi"
+  whiten: false
+  tol: 1.0e-7
+
+# UMAP configuration
+umap:
+  n_components: 2
+  n_neighbors: 15
+  min_dist: 0.1
+  spread: 1.0
+  metric: "euclidean"
+  n_epochs: null            # null = auto (200 for large, 500 for small)
+  learning_rate: 1.0
+  init: "spectral"
+  build_algo: "auto"        # "auto", "brute_force_knn", "nn_descent"
+  random_state: 42
+
+# t-SNE configuration
+tsne:
+  n_components: 2
+  perplexity: 30.0
+  early_exaggeration: 12.0
+  learning_rate: 200.0
+  max_iter: 1000
+  method: "fft"             # "fft", "barnes_hut", "exact"
+  metric: "euclidean"
+  random_state: 42
+
+# Visualization settings
+visualization:
+  enabled: true
+  output_dir: "outputs"
+  figsize: [14, 5]
+  point_size: 5
+  alpha: 0.7
+  colormap: "Spectral"
